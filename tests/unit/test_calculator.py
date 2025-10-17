@@ -2,17 +2,19 @@
 Unit Tests for Calculator
 Students start with 2 passing tests, then add more
 """
+
 import pytest
 from src.calculator import add, divide, subtract, multiply, power, square_root
 
+
 class TestBasicOperations:
     """Test basic arithmetic operations"""
-    
+
     def test_add_positive_numbers(self):
         """Test adding positive numbers"""
         assert add(2, 3) == 5
         assert add(10, 15) == 25
-    
+
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers"""
         assert subtract(5, 3) == 2
@@ -27,6 +29,7 @@ class TestBasicOperations:
         """Test subtracting negative numbers"""
         assert subtract(-1, -1) == 0
         assert subtract(-5, -3) == -2
+
 
 class TestMultiplyDivide:
     """Test multiplication and division operations"""
@@ -82,5 +85,7 @@ class TestAdvancedOperations:
         """Test that square root of negative raises
         ValueError"""
 
-        with pytest.raises(ValueError, match="Cannot calculate square root of negative"):
+        with pytest.raises(
+            ValueError, match="Cannot calculate square root of negative"
+        ):
             square_root(-4)
